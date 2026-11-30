@@ -1,0 +1,51 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+int compare(const void *a, const void *b)
+{
+    return (*(char *)a - *(char *)b);
+}
+
+int main()
+{
+    char s[1000], p[1000];
+
+    printf("Enter text: ");
+    scanf("%999s", s);
+
+    printf("Enter pattern: ");
+    scanf("%999s", p);
+
+    int n = strlen(s);
+    int m = strlen(p);
+
+    if (m > n)
+    {
+        printf("No anagrams found\n");
+        return 0;
+    }
+
+    char sortedP[1000];
+    strcpy(sortedP, p);
+
+    qsort(sortedP, m, sizeof(char), compare);
+
+    printf("Anagram positions: ");
+
+    for (int i = 0; i <= n - m; i++)
+    {
+        char temp[1000];
+
+        strncpy(temp, s + i, m);
+        temp[m] = '\0';
+
+        qsort(temp, m, sizeof(char), compare);
+
+        if (strcmp(temp, sortedP) == 0)
+            printf("%d ", i);
+    }
+
+    return 0;
+}
