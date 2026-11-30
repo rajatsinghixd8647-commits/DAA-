@@ -1,0 +1,64 @@
+
+#include <stdio.h>
+#include <limits.h>
+
+int main()
+{
+    int n;
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    int a[n];
+
+    printf("Enter array elements: ");
+
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    long long first = LLONG_MIN;
+    long long second = LLONG_MIN;
+    long long third = LLONG_MIN;
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (a[i] == first || a[i] == second || a[i] == third)
+            continue;
+
+        if (a[i] > first)
+        {
+            third = second;
+            second = first;
+            first = a[i];
+        }
+        else if (a[i] > second)
+        {
+            third = second;
+            second = a[i];
+        }
+        else if (a[i] > third)
+        {
+            third = a[i];
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        if (a[i] == first || a[i] == second || a[i] == third)
+            continue;
+    }
+
+    if (third == LLONG_MIN)
+    {
+        printf("Third maximum does not exist\n");
+        printf("Maximum number: %lld\n", first);
+    }
+    else
+    {
+        printf("Third maximum: %lld\n", third);
+    }
+
+    return 0;
+}
