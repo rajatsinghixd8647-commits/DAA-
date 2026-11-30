@@ -1,0 +1,44 @@
+
+#include <stdio.h>
+
+int main()
+{
+    long long n;
+
+    printf("Enter a number: ");
+    scanf("%lld", &n);
+
+    if (n < 0)
+    {
+        printf("Square root not defined for negative numbers");
+        return 0;
+    }
+
+    if (n == 0 || n == 1)
+    {
+        printf("Square root: %lld", n);
+        return 0;
+    }
+
+    long long low = 1, high = n / 2;
+    long long ans = 0;
+
+    while (low <= high)
+    {
+        long long mid = low + (high - low) / 2;
+
+        if (mid <= n / mid)
+        {
+            ans = mid;
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    printf("Square root: %lld\n", ans);
+
+    return 0;
+}
